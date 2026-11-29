@@ -4,7 +4,7 @@ Playable HTML5 preview of the private Origin game, rebuilt from main and hosted 
 
 This preview is **not** the official source repository. Built artifacts only; a few path rewrites are applied so assets resolve under rawcdn.githack.com (the site is not at the domain root).
 
-- Source Origin commit: `880514fc058c74f8cf7ca4604927e9a13c234047` (Phase A UI rebuild: top HUD, key slots, skill bar)
+- Source Origin commit: `128aac743b5a228e44442b468aec0135f00daa07` (raised battle ground, fighters scaled to the strip, simpler HUD marks)
 - Build: `npx vite build --base=./`
 - Fonts: self-hosted subsets (not jsDelivr)
 - Sprites and audio: relative URLs via `document.baseURI`
