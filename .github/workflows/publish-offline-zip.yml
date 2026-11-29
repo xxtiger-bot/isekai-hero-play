@@ -1,0 +1,74 @@
+name: Publish offline zip release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/_payloads/offline-1de87b6-01-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-02-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-03-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-04-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-05-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-06-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-07-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-08-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-09-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-10-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-11-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-12-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-13-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-14-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-15-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-16-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-17-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-18-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6-19-of-19.b64'
+      - 'assets/_payloads/offline-1de87b6.manifest.json'
+      - '.github/workflows/publish-offline-zip.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble zip
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, pathlib, sys
+          names = ['offline-1de87b6-01-of-19.b64', 'offline-1de87b6-02-of-19.b64', 'offline-1de87b6-03-of-19.b64', 'offline-1de87b6-04-of-19.b64', 'offline-1de87b6-05-of-19.b64', 'offline-1de87b6-06-of-19.b64', 'offline-1de87b6-07-of-19.b64', 'offline-1de87b6-08-of-19.b64', 'offline-1de87b6-09-of-19.b64', 'offline-1de87b6-10-of-19.b64', 'offline-1de87b6-11-of-19.b64', 'offline-1de87b6-12-of-19.b64', 'offline-1de87b6-13-of-19.b64', 'offline-1de87b6-14-of-19.b64', 'offline-1de87b6-15-of-19.b64', 'offline-1de87b6-16-of-19.b64', 'offline-1de87b6-17-of-19.b64', 'offline-1de87b6-18-of-19.b64', 'offline-1de87b6-19-of-19.b64']
+          expected_sha = '08cbf958115a1e241a6ab2c61b5c57235426c56b0c0ab00ea1673f5debff6f27'
+          expected_size = 32639869
+          root = pathlib.Path('assets/_payloads')
+          missing = [n for n in names if not (root / n).exists()]
+          if missing:
+              print('waiting for payloads:', ', '.join(missing))
+              sys.exit(0)
+          parts = [(root / n).read_bytes() for n in names]
+          data = base64.b64decode(b''.join(parts))
+          sha = hashlib.sha256(data).hexdigest()
+          print('assembled', len(data), sha)
+          if len(data) != expected_size or sha != expected_sha:
+              raise SystemExit(f'size/sha mismatch: size={len(data)} sha={sha}')
+          pathlib.Path('isekai-offline.zip').write_bytes(data)
+          print('wrote isekai-offline.zip')
+          PY
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f isekai-offline.zip ]; then
+            echo "payloads not complete yet"
+            exit 0
+          fi
+          NOTES=$'Offline package of 异世界勇者 built from Origin main commit 1de87b690246e2a6334cbc1ecfbf264c53e5703a (A3 + Phase B builds).\n\nUnzip and serve the folder with any static file server, then open index.html. The service worker is optional.\n\nSHA-256: 08cbf958115a1e241a6ab2c61b5c57235426c56b0c0ab00ea1673f5debff6f27\nSize: 32639869 bytes'
+          if gh release view offline-1de87b6 >/dev/null 2>&1; then
+            echo "release already exists; uploading asset"
+            gh release upload offline-1de87b6 isekai-offline.zip --clobber
+          else
+            gh release create offline-1de87b6 isekai-offline.zip --title "Offline package (Origin 1de87b6)" --notes "$NOTES"
+          fi
+          gh release view offline-1de87b6
