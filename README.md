@@ -2,11 +2,10 @@
 
 Playable HTML5 build published from the private Origin `main` branch.
 
-Source commit: `1de87b690246e2a6334cbc1ecfbf264c53e5703a`  
-(“Add the six swordsman builds on forged gear.”)
+Source commit: `9d5d405cddb3d3b369896341e6d88237c0df4f32`  
+(“Fill the battle frame, separate the pack, and split the six builds.”)
 
-Also includes the five commits after the previous preview (`2327d9fe`):
-`41eceb00`, `49ab6478`, `95b57de6`, `ec2a3ef3`, `def14082`.
+This includes the earlier A3 + Phase B work through `1de87b69`, plus this fix commit.
 
 Growth preview: append `?growth=1` to the play URL (or set `localStorage.isekai-growth` to `1`). Use `?growth=0` to clear it.
 
