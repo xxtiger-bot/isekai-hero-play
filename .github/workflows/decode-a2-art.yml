@@ -1,0 +1,63 @@
+name: Decode A2 meadow art pack
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/_payloads/a2-art-01.tar.b64'
+      - 'assets/_payloads/a2-art-02.tar.b64'
+      - 'assets/_payloads/a2-art-03.tar.b64'
+      - 'assets/_payloads/a2-art-04.tar.b64'
+      - 'assets/_payloads/a2-art-05.tar.b64'
+      - 'assets/_payloads/a2-art-06.tar.b64'
+      - 'assets/_payloads/a2-art-07.tar.b64'
+      - 'assets/_payloads/a2-art-08.tar.b64'
+      - '.github/workflows/decode-a2-art.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack A2 art pack
+        run: |
+          python3 - <<'PY'
+          import base64, pathlib, tarfile, io, sys
+          names = ['a2-art-01.tar.b64', 'a2-art-02.tar.b64', 'a2-art-03.tar.b64', 'a2-art-04.tar.b64', 'a2-art-05.tar.b64', 'a2-art-06.tar.b64', 'a2-art-07.tar.b64', 'a2-art-08.tar.b64']
+          payloads = [pathlib.Path('assets/_payloads') / n for n in names]
+          missing = [p.name for p in payloads if not p.exists()]
+          if missing:
+              print('waiting for payloads:', ', '.join(missing))
+              sys.exit(0)
+          n = 0
+          for payload in payloads:
+              data = base64.b64decode(payload.read_text().strip())
+              with tarfile.open(fileobj=io.BytesIO(data), mode='r') as tf:
+                  tf.extractall(path='.')
+                  for m in tf.getmembers():
+                      if m.isfile():
+                          print(payload.name, m.name, m.size)
+                          n += 1
+          print('unpacked', n, 'files from', len(payloads), 'payloads')
+          if n != 100:
+              raise SystemExit(f'expected 100 files, got {n}')
+          PY
+      - name: Commit A2 art
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -d assets/a2 ]; then
+            echo "payloads not complete yet"
+            exit 0
+          fi
+          git add assets/a2
+          if git diff --staged --quiet; then
+            echo "no a2 art changes"
+            exit 0
+          fi
+          git commit -m "Add A2 meadow art pack for 2327d9fe preview"
+          git push
