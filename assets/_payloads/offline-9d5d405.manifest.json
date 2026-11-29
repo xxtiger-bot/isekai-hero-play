@@ -1,0 +1,28 @@
+{
+  "tag": "offline-9d5d405",
+  "filename": "isekai-offline.zip",
+  "size": 32640262,
+  "sha256": "d6a0c76a7d42dd906c4b95b7c2cf7d32ec45f45592c8e3abf5c561d6d428c973",
+  "parts": [
+    "offline-9d5d405-01-of-19.b64",
+    "offline-9d5d405-02-of-19.b64",
+    "offline-9d5d405-03-of-19.b64",
+    "offline-9d5d405-04-of-19.b64",
+    "offline-9d5d405-05-of-19.b64",
+    "offline-9d5d405-06-of-19.b64",
+    "offline-9d5d405-07-of-19.b64",
+    "offline-9d5d405-08-of-19.b64",
+    "offline-9d5d405-09-of-19.b64",
+    "offline-9d5d405-10-of-19.b64",
+    "offline-9d5d405-11-of-19.b64",
+    "offline-9d5d405-12-of-19.b64",
+    "offline-9d5d405-13-of-19.b64",
+    "offline-9d5d405-14-of-19.b64",
+    "offline-9d5d405-15-of-19.b64",
+    "offline-9d5d405-16-of-19.b64",
+    "offline-9d5d405-17-of-19.b64",
+    "offline-9d5d405-18-of-19.b64",
+    "offline-9d5d405-19-of-19.b64"
+  ],
+  "source_commit": "9d5d405cddb3d3b369896341e6d88237c0df4f32"
+}
