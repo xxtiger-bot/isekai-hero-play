@@ -4,26 +4,26 @@ on:
   push:
     branches: [main]
     paths:
-      - 'assets/_payloads/offline-9d5d405-01-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-02-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-03-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-04-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-05-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-06-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-07-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-08-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-09-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-10-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-11-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-12-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-13-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-14-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-15-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-16-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-17-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-18-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405-19-of-19.b64'
-      - 'assets/_payloads/offline-9d5d405.manifest.json'
+      - 'assets/_payloads/offline-8a0657a-01-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-02-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-03-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-04-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-05-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-06-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-07-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-08-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-09-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-10-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-11-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-12-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-13-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-14-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-15-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-16-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-17-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-18-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a-19-of-19.b64'
+      - 'assets/_payloads/offline-8a0657a.manifest.json'
       - '.github/workflows/publish-offline-zip.yml'
   workflow_dispatch:
 
@@ -39,9 +39,9 @@ jobs:
         run: |
           python3 - <<'PY'
           import base64, hashlib, pathlib, sys
-          names = ['offline-9d5d405-01-of-19.b64', 'offline-9d5d405-02-of-19.b64', 'offline-9d5d405-03-of-19.b64', 'offline-9d5d405-04-of-19.b64', 'offline-9d5d405-05-of-19.b64', 'offline-9d5d405-06-of-19.b64', 'offline-9d5d405-07-of-19.b64', 'offline-9d5d405-08-of-19.b64', 'offline-9d5d405-09-of-19.b64', 'offline-9d5d405-10-of-19.b64', 'offline-9d5d405-11-of-19.b64', 'offline-9d5d405-12-of-19.b64', 'offline-9d5d405-13-of-19.b64', 'offline-9d5d405-14-of-19.b64', 'offline-9d5d405-15-of-19.b64', 'offline-9d5d405-16-of-19.b64', 'offline-9d5d405-17-of-19.b64', 'offline-9d5d405-18-of-19.b64', 'offline-9d5d405-19-of-19.b64']
-          expected_sha = 'd6a0c76a7d42dd906c4b95b7c2cf7d32ec45f45592c8e3abf5c561d6d428c973'
-          expected_size = 32640262
+          names = ['offline-8a0657a-01-of-19.b64', 'offline-8a0657a-02-of-19.b64', 'offline-8a0657a-03-of-19.b64', 'offline-8a0657a-04-of-19.b64', 'offline-8a0657a-05-of-19.b64', 'offline-8a0657a-06-of-19.b64', 'offline-8a0657a-07-of-19.b64', 'offline-8a0657a-08-of-19.b64', 'offline-8a0657a-09-of-19.b64', 'offline-8a0657a-10-of-19.b64', 'offline-8a0657a-11-of-19.b64', 'offline-8a0657a-12-of-19.b64', 'offline-8a0657a-13-of-19.b64', 'offline-8a0657a-14-of-19.b64', 'offline-8a0657a-15-of-19.b64', 'offline-8a0657a-16-of-19.b64', 'offline-8a0657a-17-of-19.b64', 'offline-8a0657a-18-of-19.b64', 'offline-8a0657a-19-of-19.b64']
+          expected_sha = '85eb9b14175b7096095938291afa614d8f3a8a71aaf0650c9b19fd87f244b947'
+          expected_size = 32644230
           root = pathlib.Path('assets/_payloads')
           missing = [n for n in names if not (root / n).exists()]
           if missing:
@@ -64,11 +64,11 @@ jobs:
             echo "payloads not complete yet"
             exit 0
           fi
-          NOTES=$'Offline package of 异世界勇者 built from Origin main commit 9d5d405cddb3d3b369896341e6d88237c0df4f32 (battle frame, pack, and six-build fixes).\n\nUnzip and serve the folder with any static file server, then open index.html. The service worker is optional. Double-clicking index.html (file://) does not work in Chromium because the build uses ES modules.\n\nd6a0c76a7d42dd906c4b95b7c2cf7d32ec45f45592c8e3abf5c561d6d428c973-256: d6a0c76a7d42dd906c4b95b7c2cf7d32ec45f45592c8e3abf5c561d6d428c973\nSize: 32640262 bytes'
-          if gh release view offline-9d5d405 >/dev/null 2>&1; then
+          NOTES="Offline package of 异世界勇者 built from Origin main commit 8a0657adb2e6d0cd2d26d9653f8b9b355340828b (B2). Unzip, then double-click start.bat (Windows) or start.command (macOS), or run python3 -m http.server / npx serve. See README.txt. SHA-256: 85eb9b14175b7096095938291afa614d8f3a8a71aaf0650c9b19fd87f244b947 Size: 32644230 bytes"
+          if gh release view offline-8a0657a >/dev/null 2>&1; then
             echo "release already exists; uploading asset"
-            gh release upload offline-9d5d405 isekai-offline.zip --clobber
+            gh release upload offline-8a0657a isekai-offline.zip --clobber
           else
-            gh release create offline-9d5d405 isekai-offline.zip --title "Offline package (Origin 9d5d405)" --notes "$NOTES"
+            gh release create offline-8a0657a isekai-offline.zip --title "Offline package (Origin 8a0657a)" --notes "$NOTES"
           fi
-          gh release view offline-9d5d405
+          gh release view offline-8a0657a
