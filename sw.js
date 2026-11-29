@@ -1,4 +1,5 @@
 const AUDIO_CACHE = 'isekai-audio-v1';
+const audioBase = new URL('./audio/', self.registration.scope);
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
@@ -6,7 +7,6 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  const audioBase = new URL('./audio/', self.registration.scope);
   if (!url.href.startsWith(audioBase.href)) return;
   event.respondWith((async () => {
     const cache = await caches.open(AUDIO_CACHE);
