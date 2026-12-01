@@ -1,0 +1,28 @@
+{
+  "tag": "offline-2123aca",
+  "asset": "isekai-offline.zip",
+  "size": 32651996,
+  "sha256": "96d48f6b5405620bdf987607344c871c13a348f89decd5b87faf97f48d855037",
+  "parts": [
+    "offline-2123aca-01-of-19.b64",
+    "offline-2123aca-02-of-19.b64",
+    "offline-2123aca-03-of-19.b64",
+    "offline-2123aca-04-of-19.b64",
+    "offline-2123aca-05-of-19.b64",
+    "offline-2123aca-06-of-19.b64",
+    "offline-2123aca-07-of-19.b64",
+    "offline-2123aca-08-of-19.b64",
+    "offline-2123aca-09-of-19.b64",
+    "offline-2123aca-10-of-19.b64",
+    "offline-2123aca-11-of-19.b64",
+    "offline-2123aca-12-of-19.b64",
+    "offline-2123aca-13-of-19.b64",
+    "offline-2123aca-14-of-19.b64",
+    "offline-2123aca-15-of-19.b64",
+    "offline-2123aca-16-of-19.b64",
+    "offline-2123aca-17-of-19.b64",
+    "offline-2123aca-18-of-19.b64",
+    "offline-2123aca-19-of-19.b64"
+  ],
+  "source_commit": "2123acaf1348151f190c5ec8aa74e6794fafff10"
+}
